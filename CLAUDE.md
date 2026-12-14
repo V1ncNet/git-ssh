@@ -49,9 +49,10 @@ A change to a value in `sshd_config` needs the matching entry in the `sshd -T` a
   limits concurrent connections per address to ten, and LFS opens several at once.
 - `PerSourcePenalties no`, because the image sits behind a proxy that hides client addresses. Rate limiting belongs to
   the proxy.
-- The `lfs` stage runs on `$BUILDPLATFORM` and cross-compiles for `$TARGETARCH`, so CI does not
-  compile Go under QEMU. The final stage still runs `apk upgrade` and `apk add` under QEMU. Modules download in their
-  own layer.
+- The `build` job runs on a native arm64 runner. Under QEMU the seccomp sandbox of OpenSSH 10.6 fails with
+  `prctl(PR_SET_SECCOMP): Invalid argument` and `sshd` drops every connection.
+- The `lfs` stage runs on `$BUILDPLATFORM` and cross-compiles for `$TARGETARCH`, so a build on an amd64 host does not
+  compile Go under QEMU. Modules download in their own layer.
 - The `sshd -T` assertions in `tests/smoke.sh` ignore case, because OpenSSH 10.6 prints `PerSourcePenalties` in mixed
   case.
 - The final stage runs `apk upgrade` before `apk add`, so a rebuild picks up fixed versions of packages the base image
