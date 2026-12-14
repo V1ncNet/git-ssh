@@ -81,7 +81,7 @@ remote 'rm -rf team'
 effective=$(docker exec "$container" /usr/sbin/sshd -T -f /etc/ssh/sshd_config)
 for setting in "persourcepenalties no" "allowtcpforwarding no" "allowagentforwarding no" "x11forwarding no" \
     "passwordauthentication no" "permittunnel no" "maxstartups 20:30:60"; do
-    grep -qx "$setting" <<<"$effective" || { echo "FAIL: $setting"; exit 1; }
+    grep -qix "$setting" <<<"$effective" || { echo "FAIL: $setting"; exit 1; }
 done
 
 echo PASS
