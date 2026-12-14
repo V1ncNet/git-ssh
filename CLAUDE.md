@@ -52,6 +52,8 @@ A change to a value in `sshd_config` needs the matching entry in the `sshd -T` a
 - The `lfs` stage runs on `$BUILDPLATFORM` and cross-compiles for `$TARGETARCH`, so CI does not
   compile Go under QEMU. The final stage still runs `apk upgrade` and `apk add` under QEMU. Modules download in their
   own layer.
+- The `sshd -T` assertions in `tests/smoke.sh` ignore case, because OpenSSH 10.6 prints `PerSourcePenalties` in mixed
+  case.
 - The final stage runs `apk upgrade` before `apk add`, so a rebuild picks up fixed versions of packages the base image
   already ships, such as `libcrypto3` and `musl`. The `lfs` stage needs no upgrade, because only the compiled binary
   leaves it.
